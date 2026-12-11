@@ -29,7 +29,7 @@ public class UserServiceImpl implements UserService {
 
 
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found: " + username)); // This should not happen if the user is authenticated
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
 
         user.setPassword(passwordEncoder.encode(newPassword));
 

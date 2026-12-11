@@ -1,21 +1,13 @@
 package com.yourcompany.gym.service.impl;
 
 import com.yourcompany.gym.dto.TrainerWorkloadRequest;
-import com.yourcompany.gym.exception.WorkloadServiceUnavailableException;
 import com.yourcompany.gym.model.Trainer;
 import com.yourcompany.gym.model.Training;
-import com.yourcompany.gym.security.JwtService;
-import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 @RequiredArgsConstructor
 @Service
@@ -40,7 +32,7 @@ public class WorkloadNotificationServiceImpl {
             log.info("Message sent successfully");
         } catch (Exception e) {
             log.error("Failed to send message to ActiveMQ", e);
-            throw e; 
+            throw e;
         }
     }
 
@@ -53,8 +45,6 @@ public class WorkloadNotificationServiceImpl {
         workloadRequest.setTrainingDate(savedTraining.getTrainingDate());
         workloadRequest.setTrainingDuration((long) savedTraining.getTrainingDuration());
         workloadRequest.setActionType("ADD");
-        String currentTransactionId = MDC.get("transactionId");
-
         return workloadRequest;
     }
 }

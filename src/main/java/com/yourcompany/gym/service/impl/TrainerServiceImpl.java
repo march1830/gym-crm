@@ -1,7 +1,6 @@
 package com.yourcompany.gym.service.impl;
 
 import com.yourcompany.gym.dto.RegistrationResponse;
-import com.yourcompany.gym.dto.TrainerDTO;
 import com.yourcompany.gym.model.Trainee;
 import com.yourcompany.gym.model.Trainer;
 import com.yourcompany.gym.model.TrainingType;
@@ -50,8 +49,8 @@ public class TrainerServiceImpl implements TrainerService {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.trainerRegistrationCounter = Counter.builder("user.registrations.total")
-                .tag("user_type", "trainee")
-                .description("Total number of registered trainees")
+                .tag("user_type", "trainer")
+                .description("Total number of registered trainers")
                 .register(meterRegistry);
     }
 
@@ -76,7 +75,6 @@ public class TrainerServiceImpl implements TrainerService {
         trainer.setUsername(username);
 
         String password = generateRandomPassword();
-        log.info(">>>> Generated password for user '{}': {}", username, password);
         trainer.setPassword(passwordEncoder.encode(password));
 
         Trainer savedTrainer = trainerRepository.save(trainer);

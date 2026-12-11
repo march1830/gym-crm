@@ -27,15 +27,6 @@ public class AppConfig {
         return restTemplate;
     }
 
-    @LoadBalanced
-    @Bean
-    public RestTemplate workLoadServiceRestTemplate() {
-        RestTemplate restTemplate = new RestTemplate();
-        restTemplate.getInterceptors().add(new MdcHeaderInterceptor());
-
-        return restTemplate;
-    }
-
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
 

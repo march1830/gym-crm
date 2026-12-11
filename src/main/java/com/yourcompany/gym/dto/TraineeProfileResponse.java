@@ -17,7 +17,6 @@ public record TraineeProfileResponse(
         List<TrainerInfo> trainers
 ) {
     public static TraineeProfileResponse fromEntity(Trainee trainee) {
-        // Convert the Set<Trainer> entities into a List<TrainerInfo> DTOs
         List<TrainerInfo> trainerInfos = trainee.getTrainers()
                 .stream()
                 .map(TrainerInfo::fromEntity)

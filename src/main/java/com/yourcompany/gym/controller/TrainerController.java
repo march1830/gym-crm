@@ -49,7 +49,7 @@ public class TrainerController {
     public ResponseEntity<Void> updateTrainerStatus(
             @PathVariable String username,
             @Valid @RequestBody UpdateActiveStatusRequest request,
-            Principal principal) { // Use Principal for security.
+            Principal principal) {
 
         if (!principal.getName().equals(username)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();

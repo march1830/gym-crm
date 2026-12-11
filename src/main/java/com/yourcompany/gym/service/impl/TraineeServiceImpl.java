@@ -73,7 +73,6 @@ public class TraineeServiceImpl implements TraineeService {
         log.debug("Generated username: {}", username);
 
         String password = generateRandomPassword(PASSWORD_LENGTH);
-        log.info(">>>> Generated password for user '{}': {}", username, password);
         trainee.setPassword(passwordEncoder.encode(password));
 
         Trainee savedTrainee = traineeRepository.save(trainee);

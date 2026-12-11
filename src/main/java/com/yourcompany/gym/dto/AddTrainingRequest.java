@@ -9,8 +9,6 @@ import java.time.LocalDate;
 
 public record AddTrainingRequest(
         @NotBlank String traineeUsername,
-        // The 'password' field has been removed.
-        // Authentication is now handled by Spring Security via HttpBasic.
         @NotBlank String trainerUsername,
         @NotBlank String trainingName,
         @FutureOrPresent(message = "Training date must be today or in the future")
